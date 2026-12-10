@@ -60,6 +60,7 @@ Bayes FC publishes market-based football power rankings for 7 European leagues: 
 
 ## Writing
 
+- [How accurate are EA FC 27's club ratings?](https://bayesfc.com/blog/how-accurate-are-ea-fc-club-ratings.html): We compared EA FC 27's attack and defence ratings with the betting market for 132 clubs. EA picks winners almost as often.
 - [What is a manager change worth?](https://bayesfc.com/blog/what-is-a-manager-change-worth.html): We looked at 20 clubs that changed manager this autumn. Results improved. The betting market marked them down anyway.
 - [Who got the easy start? First five games in England, Spain and Germany](https://bayesfc.com/blog/fixture-difficulty-opening-five.html): Every club's first five league games in the Premier League, La Liga and the Bundesliga, ranked from the hardest opening to the easiest.
 - [What a wage bill buys](https://bayesfc.com/blog/what-a-wage-bill-buys.html): Across Europe's top seven leagues, pay explains most of team strength — but the clubs off the line are the interesting ones.

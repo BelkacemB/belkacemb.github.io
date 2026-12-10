@@ -1,0 +1,365 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script>
+  // First paint: the stored theme and the js class before any stylesheet; scripts/theme.ts takes over.
+  try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+  document.documentElement.classList.add("js");
+</script><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22%3E%3Ctext%20y=%22.9em%22%20font-size=%2290%22%3E%E2%9A%BD%3C/text%3E%3C/svg%3E"><title>How accurate are EA FC 27&#39;s club ratings? — Bayes FC</title><meta name="description" content="We compared EA FC 27's attack and defence ratings with the betting market for 132 clubs. EA picks winners almost as often."><meta name="robots" content="index,follow"><link rel="canonical" href="https://bayesfc.com/blog/how-accurate-are-ea-fc-club-ratings.html"><meta property="og:type" content="article"><meta property="og:site_name" content="Bayes FC"><meta property="og:title" content="How accurate are EA FC 27's club ratings? — Bayes FC"><meta property="og:description" content="We compared EA FC 27's attack and defence ratings with the betting market for 132 clubs. EA picks winners almost as often."><meta property="og:url" content="https://bayesfc.com/blog/how-accurate-are-ea-fc-club-ratings.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="How accurate are EA FC 27's club ratings? — Bayes FC"><meta name="twitter:description" content="We compared EA FC 27's attack and defence ratings with the betting market for 132 clubs. EA picks winners almost as often."><style>:root{--lg-EPL:light-dark(#2a78d6, #3987e5);--lg-LALIGA:light-dark(#008300, #008300);--lg-SERIEA:light-dark(#e87ba4, #d55181);--lg-BUNDESLIGA:light-dark(#eda100, #c98500);--lg-LIGUE1:light-dark(#1baf7a, #199e70);--lg-LIGAPT:light-dark(#eb6834, #d95926);--lg-EREDIVISIE:light-dark(#4a3aa7, #9085e9)}.chip[data-lg="EPL"] i{background:var(--lg-EPL)}.chip[data-lg="LALIGA"] i{background:var(--lg-LALIGA)}.chip[data-lg="SERIEA"] i{background:var(--lg-SERIEA)}.chip[data-lg="BUNDESLIGA"] i{background:var(--lg-BUNDESLIGA)}.chip[data-lg="LIGUE1"] i{background:var(--lg-LIGUE1)}.chip[data-lg="LIGAPT"] i{background:var(--lg-LIGAPT)}.chip[data-lg="EREDIVISIE"] i{background:var(--lg-EREDIVISIE)}html.js table.ladder.collapsed tbody tr:nth-child(n+21){display:none;}.expander{display:none;}html.js .expander{display:block;width:max-content;margin:14px auto 0;font:inherit;font-size:13px;font-weight:600;cursor:pointer;color:var(--accent);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 16px;}html.js .expander:hover{border-color:var(--accent);}</style><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bayesfc.com/#org","name":"Bayes FC","url":"https://bayesfc.com/","description":"Bayes FC — football power rankings from the betting market.","founder":{"@id":"https://bayesfc.com/#person"}},{"@type":"WebSite","@id":"https://bayesfc.com/#website","url":"https://bayesfc.com/","name":"Bayes FC","publisher":{"@id":"https://bayesfc.com/#org"}},{"@type":"Person","@id":"https://bayesfc.com/#person","name":"Belkacem","url":"https://belkacem.xyz","sameAs":["https://belkacem.xyz"]},{"@type":"BlogPosting","@id":"https://bayesfc.com/blog/how-accurate-are-ea-fc-club-ratings.html#post","headline":"How accurate are EA FC 27's club ratings?","description":"We compared EA FC 27's attack and defence ratings with the betting market for 132 clubs. EA picks winners almost as often.","datePublished":"2026-12-10","dateModified":"2026-12-10","url":"https://bayesfc.com/blog/how-accurate-are-ea-fc-club-ratings.html","mainEntityOfPage":"https://bayesfc.com/blog/how-accurate-are-ea-fc-club-ratings.html","author":{"@id":"https://bayesfc.com/#person"},"publisher":{"@id":"https://bayesfc.com/#org"},"creditText":"Ratings: Bayes FC (bayesfc.com)"}]}</script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.IVsS7L8F.js"></script><link rel="stylesheet" href="/_astro/Site.ELqNDLcx.css"><style>.post-title{letter-spacing:-.02em;margin:26px 0 4px;font-size:26px;font-weight:680;line-height:1.2}.post-date{color:var(--muted);margin:0 0 10px;font-size:13px}
+</style><script type="module" src="/_astro/page.i_nEKmmX.js"></script></head><body><header class="site"><div class="wrap"><div class="brand"><h1><a href="/index.html">Bayes<span>&#8202;FC</span></a></h1><span class="tag">football power rankings from the betting market</span></div><div class="stamp"><span class="dot"></span>ratings as of <time datetime="2026-12-10">2026-12-10</time> · last rebuilt <time datetime="2026-12-10T05:45:56.952011+00:00">2026-12-10 05:45 UTC</time></div></div></header><nav class="bar"><div class="wrap"><div class="links"><a href="/index.html">Global</a><a href="/leagues.html">Leagues</a><a href="/club/index.html">Clubs</a><a href="/blog/index.html" class="active">Blog</a><a href="/methodology.html">Methodology</a></div><div class="tools"><a href="#subscribe" class="sbtn" aria-label="Newsletter"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"></rect><path d="M2 4.5 8 9l6-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg><span class="sbl">Newsletter</span></a><a href="/club/index.html" class="sbtn" data-search-open aria-label="Search clubs"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.8" fill="none" stroke="currentColor" stroke-width="1.7"></circle><path d="M10.4 10.4 14.5 14.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg><span class="sbl">Search clubs</span><kbd>/</kbd></a><dialog class="search" aria-label="Search clubs"><form method="dialog" class="sform"><input type="search" name="q" placeholder="Club name…" autocomplete="off" spellcheck="false" aria-label="Club name" aria-controls="search-results" aria-autocomplete="list"><ul id="search-results" role="listbox"></ul><p class="shint"><kbd>↑</kbd><kbd>↓</kbd> to move · <kbd>↵</kbd> to open · <kbd>esc</kbd> to close</p></form></dialog><button type="button" class="theme" aria-label="Theme" title="Theme"><svg class="t-system" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"></path></svg><svg class="t-light" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="currentColor"></circle><g stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.05 3.05l1.4 1.4M11.55 11.55l1.4 1.4M3.05 12.95l1.4-1.4M11.55 4.45l1.4-1.4"></path></g></svg><svg class="t-dark" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z" fill="currentColor"></path></svg></button></div></div></nav><div class="wrap"><article class="prose"><h1 class="post-title">How accurate are EA FC 27&#39;s club ratings?</h1><p class="post-date"><time datetime="2026-12-10">December 10, 2026</time></p><p>Very. We compared EA's attack and defence ratings with the betting market's for
+132 clubs in seven leagues.</p>
+<figure class="chart ea">
+<style>
+.ea-two{display:flex;flex-wrap:wrap;gap:16px;} .ea-two svg{flex:1 1 290px;min-width:0;} .ea svg.ea-one{display:block;width:100%;max-width:520px;}
+.ea svg text{font-family:"Inter",system-ui,-apple-system,sans-serif;fill:var(--ink);font-size:14px;}
+.ea svg .ea-h{font-size:15px;font-weight:600;} .ea svg .ea-t{fill:var(--muted);} .ea svg .ea-l{font-size:13px;font-weight:600;}
+.ea-g{stroke:var(--line);} .ea-f{stroke:var(--muted);stroke-dasharray:4 4;}
+.ea-d{fill:var(--ink);opacity:.3;} .ea-d.hot{fill:var(--accent);opacity:1;}
+.ea-c{stroke:var(--line);stroke-width:3;} .ea-e{fill:var(--q-weak);} .ea-m{fill:var(--accent);}
+.ea svg .ea-v{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;}
+</style>
+<div class="ea-two">
+<svg viewBox="0 0 350 350" role="img" aria-label="Attack: EA FC 27 rating against the betting market for 132 clubs, correlation 0.90.">
+<text x="28" y="16" class="ea-h">Attack</text><text x="338" y="16" text-anchor="end" class="ea-t">r = 0.90</text>
+<line x1="28" y1="44" x2="28" y2="300" class="ea-g"/><text x="28" y="320" text-anchor="middle" class="ea-t">60</text>
+<line x1="125" y1="44" x2="125" y2="300" class="ea-g"/><text x="125" y="320" text-anchor="middle" class="ea-t">70</text>
+<line x1="222" y1="44" x2="222" y2="300" class="ea-g"/><text x="222" y="320" text-anchor="middle" class="ea-t">80</text>
+<line x1="319" y1="44" x2="319" y2="300" class="ea-g"/><text x="319" y="320" text-anchor="middle" class="ea-t">90</text>
+<line x1="66.8" y1="269.7" x2="312.2" y2="67.6" class="ea-f"/>
+<circle cx="137.8" cy="227.6" r="3.5" class="ea-d"><title>Gil Vicente: EA 71</title></circle>
+<circle cx="82.9" cy="245.8" r="3.5" class="ea-d"><title>For Sittard: EA 66</title></circle>
+<circle cx="147.5" cy="229.1" r="3.5" class="ea-d"><title>Estoril: EA 72</title></circle>
+<circle cx="137.8" cy="212.5" r="3.5" class="ea-d"><title>Le Mans: EA 71</title></circle>
+<circle cx="186.2" cy="173.4" r="3.5" class="ea-d"><title>Sevilla: EA 76</title></circle>
+<circle cx="215.3" cy="127.0" r="3.5" class="ea-d"><title>Bournemouth: EA 79</title></circle>
+<circle cx="173.3" cy="192.8" r="3.5" class="ea-d"><title>Venezia: EA 75</title></circle>
+<circle cx="108.7" cy="242.8" r="3.5" class="ea-d"><title>Zwolle: EA 68</title></circle>
+<circle cx="292.8" cy="73.3" r="3.5" class="ea-d"><title>Manchester City: EA 87</title></circle>
+<circle cx="202.4" cy="195.0" r="3.5" class="ea-d"><title>Osasuna: EA 78</title></circle>
+<circle cx="170.1" cy="206.0" r="3.5" class="ea-d"><title>Genoa: EA 75</title></circle>
+<circle cx="192.7" cy="157.5" r="3.5" class="ea-d"><title>Ajax: EA 77</title></circle>
+<circle cx="150.7" cy="217.7" r="3.5" class="ea-d"><title>Utrecht: EA 73</title></circle>
+<circle cx="254.0" cy="112.9" r="3.5" class="ea-d"><title>Manchester Utd: EA 83</title></circle>
+<circle cx="121.6" cy="205.4" r="3.5" class="ea-d"><title>Groningen: EA 70</title></circle>
+<circle cx="208.8" cy="177.9" r="3.5" class="ea-d"><title>Rayo Vallecano: EA 79</title></circle>
+<circle cx="131.3" cy="217.4" r="3.5" class="ea-d"><title>Le Havre: EA 71</title></circle>
+<circle cx="147.5" cy="234.8" r="3.5" class="ea-d"><title>Parma: EA 72</title></circle>
+<circle cx="102.3" cy="253.0" r="3.5" class="ea-d"><title>Maritimo: EA 68</title></circle>
+<circle cx="270.2" cy="88.7" r="4.5" class="ea-d hot"><title>Arsenal: EA 85</title></circle>
+<circle cx="121.6" cy="214.6" r="3.5" class="ea-d"><title>Go Ahead Eagles: EA 70</title></circle>
+<circle cx="179.8" cy="163.1" r="3.5" class="ea-d"><title>Augsburg: EA 76</title></circle>
+<circle cx="186.2" cy="186.6" r="3.5" class="ea-d"><title>Alaves: EA 76</title></circle>
+<circle cx="254.0" cy="100.1" r="3.5" class="ea-d"><title>Inter: EA 83</title></circle>
+<circle cx="192.7" cy="166.1" r="3.5" class="ea-d"><title>Lyon: EA 77</title></circle>
+<circle cx="160.4" cy="204.3" r="3.5" class="ea-d"><title>Union Berlin: EA 74</title></circle>
+<circle cx="186.2" cy="179.4" r="3.5" class="ea-d"><title>FC Koln: EA 76</title></circle>
+<circle cx="179.8" cy="190.1" r="3.5" class="ea-d"><title>Espanyol: EA 76</title></circle>
+<circle cx="186.2" cy="166.8" r="3.5" class="ea-d"><title>Ipswich: EA 76</title></circle>
+<circle cx="192.7" cy="173.4" r="3.5" class="ea-d"><title>Sunderland: EA 77</title></circle>
+<circle cx="160.4" cy="219.1" r="3.5" class="ea-d"><title>Auxerre: EA 74</title></circle>
+<circle cx="170.1" cy="168.7" r="3.5" class="ea-d"><title>Coventry: EA 75</title></circle>
+<circle cx="157.2" cy="195.9" r="3.5" class="ea-d"><title>Elche: EA 73</title></circle>
+<circle cx="189.5" cy="189.8" r="3.5" class="ea-d"><title>La Coruna: EA 77</title></circle>
+<circle cx="231.4" cy="129.2" r="3.5" class="ea-d"><title>Stuttgart: EA 81</title></circle>
+<circle cx="231.4" cy="153.0" r="3.5" class="ea-d"><title>Athletic Bilbao: EA 81</title></circle>
+<circle cx="166.9" cy="221.6" r="3.5" class="ea-d"><title>Famalicao: EA 74</title></circle>
+<circle cx="163.6" cy="157.4" r="3.5" class="ea-d"><title>Twente: EA 74</title></circle>
+<circle cx="212.1" cy="159.4" r="3.5" class="ea-d"><title>Marseille: EA 79</title></circle>
+<circle cx="131.3" cy="186.2" r="3.5" class="ea-d"><title>Paderborn: EA 71</title></circle>
+<circle cx="212.1" cy="184.1" r="3.5" class="ea-d"><title>Bologna: EA 79</title></circle>
+<circle cx="312.2" cy="69.1" r="3.5" class="ea-d"><title>Bayern Munich: EA 89</title></circle>
+<circle cx="183.0" cy="176.9" r="3.5" class="ea-d"><title>Strasbourg: EA 76</title></circle>
+<circle cx="225.0" cy="142.3" r="3.5" class="ea-d"><title>Real Betis: EA 80</title></circle>
+<circle cx="228.2" cy="115.5" r="3.5" class="ea-d"><title>Benfica: EA 81</title></circle>
+<circle cx="221.8" cy="118.5" r="3.5" class="ea-d"><title>Brentford: EA 80</title></circle>
+<circle cx="183.0" cy="221.9" r="3.5" class="ea-d"><title>Getafe: EA 76</title></circle>
+<circle cx="157.2" cy="194.4" r="3.5" class="ea-d"><title>Hull: EA 73</title></circle>
+<circle cx="299.2" cy="69.4" r="3.5" class="ea-d"><title>Real Madrid: EA 88</title></circle>
+<circle cx="70.0" cy="241.0" r="3.5" class="ea-d"><title>Telstar: EA 64</title></circle>
+<circle cx="115.2" cy="197.0" r="3.5" class="ea-d"><title>Heerenveen: EA 69</title></circle>
+<circle cx="134.6" cy="215.0" r="3.5" class="ea-d"><title>Lecce: EA 71</title></circle>
+<circle cx="128.1" cy="230.5" r="3.5" class="ea-d"><title>Alverca: EA 70</title></circle>
+<circle cx="195.9" cy="124.9" r="3.5" class="ea-d"><title>Como: EA 77</title></circle>
+<circle cx="208.8" cy="161.5" r="3.5" class="ea-d"><title>Lazio: EA 79</title></circle>
+<circle cx="212.1" cy="152.1" r="3.5" class="ea-d"><title>Everton: EA 79</title></circle>
+<circle cx="170.1" cy="158.8" r="3.5" class="ea-d"><title>Mainz: EA 75</title></circle>
+<circle cx="267.0" cy="119.7" r="3.5" class="ea-d"><title>Atletico Madrid: EA 85</title></circle>
+<circle cx="134.6" cy="261.7" r="3.5" class="ea-d"><title>Casa Pia: EA 71</title></circle>
+<circle cx="137.8" cy="151.9" r="3.5" class="ea-d"><title>Frosinone: EA 71</title></circle>
+<circle cx="150.7" cy="174.2" r="3.5" class="ea-d"><title>AZ Alkmaar: EA 73</title></circle>
+<circle cx="66.8" cy="231.8" r="3.5" class="ea-d"><title>Cambuur: EA 64</title></circle>
+<circle cx="212.1" cy="149.0" r="3.5" class="ea-d"><title>Nottingham Forest: EA 79</title></circle>
+<circle cx="144.2" cy="211.2" r="3.5" class="ea-d"><title>Lorient: EA 72</title></circle>
+<circle cx="150.7" cy="191.8" r="3.5" class="ea-d"><title>Nijmegen: EA 73</title></circle>
+<circle cx="170.1" cy="204.8" r="3.5" class="ea-d"><title>Udinese: EA 75</title></circle>
+<circle cx="176.5" cy="183.0" r="3.5" class="ea-d"><title>Sp Braga: EA 75</title></circle>
+<circle cx="134.6" cy="235.4" r="3.5" class="ea-d"><title>Santa Clara: EA 71</title></circle>
+<circle cx="189.5" cy="164.5" r="3.5" class="ea-d"><title>Paris FC: EA 77</title></circle>
+<circle cx="212.1" cy="184.0" r="3.5" class="ea-d"><title>Celta Vigo: EA 79</title></circle>
+<circle cx="166.9" cy="167.1" r="3.5" class="ea-d"><title>Werder Bremen: EA 74</title></circle>
+<circle cx="215.3" cy="126.1" r="3.5" class="ea-d"><title>Tottenham: EA 79</title></circle>
+<circle cx="115.2" cy="234.4" r="3.5" class="ea-d"><title>Estrela: EA 69</title></circle>
+<circle cx="186.2" cy="125.2" r="3.5" class="ea-d"><title>Dortmund: EA 76</title></circle>
+<circle cx="82.9" cy="237.6" r="3.5" class="ea-d"><title>Excelsior: EA 66</title></circle>
+<circle cx="163.6" cy="189.6" r="3.5" class="ea-d"><title>Schalke 04: EA 74</title></circle>
+<circle cx="237.9" cy="141.9" r="3.5" class="ea-d"><title>Sp Lisbon: EA 82</title></circle>
+<circle cx="212.1" cy="142.3" r="3.5" class="ea-d"><title>Leeds: EA 79</title></circle>
+<circle cx="147.5" cy="227.0" r="3.5" class="ea-d"><title>Angers: EA 72</title></circle>
+<circle cx="263.7" cy="90.8" r="3.5" class="ea-d"><title>Liverpool: EA 84</title></circle>
+<circle cx="202.4" cy="143.8" r="3.5" class="ea-d"><title>Porto: EA 78</title></circle>
+<circle cx="202.4" cy="159.8" r="3.5" class="ea-d"><title>Rennes: EA 78</title></circle>
+<circle cx="205.6" cy="177.7" r="3.5" class="ea-d"><title>M&#x27;gladbach: EA 78</title></circle>
+<circle cx="208.8" cy="162.5" r="3.5" class="ea-d"><title>Fiorentina: EA 79</title></circle>
+<circle cx="195.9" cy="119.9" r="3.5" class="ea-d"><title>RB Leipzig: EA 77</title></circle>
+<circle cx="234.7" cy="111.5" r="3.5" class="ea-d"><title>Chelsea: EA 81</title></circle>
+<circle cx="195.9" cy="150.3" r="3.5" class="ea-d"><title>Fulham: EA 77</title></circle>
+<circle cx="121.6" cy="213.0" r="3.5" class="ea-d"><title>Troyes: EA 70</title></circle>
+<circle cx="199.1" cy="198.2" r="3.5" class="ea-d"><title>Torino: EA 78</title></circle>
+<circle cx="199.1" cy="139.3" r="3.5" class="ea-d"><title>Hoffenheim: EA 78</title></circle>
+<circle cx="92.6" cy="239.2" r="3.5" class="ea-d"><title>Den Haag: EA 67</title></circle>
+<circle cx="147.5" cy="180.5" r="3.5" class="ea-d"><title>Elversberg: EA 72</title></circle>
+<circle cx="99.0" cy="273.1" r="3.5" class="ea-d"><title>Willem II: EA 67</title></circle>
+<circle cx="163.6" cy="212.4" r="3.5" class="ea-d"><title>Cagliari: EA 74</title></circle>
+<circle cx="286.3" cy="54.4" r="4.5" class="ea-d hot"><title>Barcelona: EA 87</title></circle>
+<circle cx="225.0" cy="154.0" r="3.5" class="ea-d"><title>Crystal Palace: EA 80</title></circle>
+<circle cx="212.1" cy="114.1" r="4.5" class="ea-d hot"><title>Brighton: EA 79</title></circle>
+<circle cx="212.1" cy="186.6" r="3.5" class="ea-d"><title>Sassuolo: EA 79</title></circle>
+<circle cx="231.4" cy="144.4" r="3.5" class="ea-d"><title>AC Milan: EA 81</title></circle>
+<circle cx="302.5" cy="88.1" r="3.5" class="ea-d"><title>Paris SG: EA 88</title></circle>
+<circle cx="215.3" cy="152.9" r="3.5" class="ea-d"><title>Ein Frankfurt: EA 79</title></circle>
+<circle cx="192.7" cy="174.7" r="3.5" class="ea-d"><title>Lille: EA 77</title></circle>
+<circle cx="218.5" cy="117.5" r="3.5" class="ea-d"><title>Leverkusen: EA 80</title></circle>
+<circle cx="179.8" cy="154.9" r="3.5" class="ea-d"><title>Feyenoord: EA 76</title></circle>
+<circle cx="212.1" cy="144.2" r="3.5" class="ea-d"><title>Juventus: EA 79</title></circle>
+<circle cx="92.6" cy="238.4" r="3.5" class="ea-d"><title>Academico Viseu: EA 67</title></circle>
+<circle cx="108.7" cy="260.6" r="3.5" class="ea-d"><title>Moreirense: EA 68</title></circle>
+<circle cx="179.8" cy="185.8" r="3.5" class="ea-d"><title>Levante: EA 76</title></circle>
+<circle cx="234.7" cy="136.2" r="3.5" class="ea-d"><title>Villarreal: EA 81</title></circle>
+<circle cx="153.9" cy="196.2" r="3.5" class="ea-d"><title>Hamburg: EA 73</title></circle>
+<circle cx="108.7" cy="225.7" r="3.5" class="ea-d"><title>Sparta Rotterdam: EA 68</title></circle>
+<circle cx="153.9" cy="202.1" r="3.5" class="ea-d"><title>Monza: EA 73</title></circle>
+<circle cx="195.9" cy="175.4" r="3.5" class="ea-d"><title>Santander: EA 77</title></circle>
+<circle cx="202.4" cy="154.3" r="3.5" class="ea-d"><title>Monaco: EA 78</title></circle>
+<circle cx="241.1" cy="126.7" r="3.5" class="ea-d"><title>Aston Villa: EA 82</title></circle>
+<circle cx="176.5" cy="191.0" r="3.5" class="ea-d"><title>Brest: EA 75</title></circle>
+<circle cx="134.6" cy="226.2" r="3.5" class="ea-d"><title>Arouca: EA 71</title></circle>
+<circle cx="134.6" cy="211.5" r="3.5" class="ea-d"><title>Guimaraes: EA 71</title></circle>
+<circle cx="205.6" cy="148.1" r="3.5" class="ea-d"><title>Atalanta: EA 78</title></circle>
+<circle cx="234.7" cy="149.1" r="3.5" class="ea-d"><title>Real Sociedad: EA 81</title></circle>
+<circle cx="86.1" cy="255.7" r="3.5" class="ea-d"><title>Nacional: EA 66</title></circle>
+<circle cx="205.6" cy="122.5" r="3.5" class="ea-d"><title>Roma: EA 78</title></circle>
+<circle cx="108.7" cy="249.0" r="3.5" class="ea-d"><title>Rio Ave: EA 68</title></circle>
+<circle cx="221.8" cy="129.3" r="3.5" class="ea-d"><title>Newcastle: EA 80</title></circle>
+<circle cx="208.8" cy="138.8" r="3.5" class="ea-d"><title>PSV Eindhoven: EA 79</title></circle>
+<circle cx="205.6" cy="158.2" r="3.5" class="ea-d"><title>Lens: EA 78</title></circle>
+<circle cx="163.6" cy="175.9" r="3.5" class="ea-d"><title>Nice: EA 74</title></circle>
+<circle cx="199.1" cy="158.3" r="3.5" class="ea-d"><title>Freiburg: EA 78</title></circle>
+<circle cx="192.7" cy="194.6" r="3.5" class="ea-d"><title>Valencia: EA 77</title></circle>
+<circle cx="176.5" cy="175.7" r="3.5" class="ea-d"><title>Toulouse: EA 75</title></circle>
+<circle cx="166.9" cy="207.8" r="3.5" class="ea-d"><title>Malaga: EA 74</title></circle>
+<circle cx="221.8" cy="144.0" r="3.5" class="ea-d"><title>Napoli: EA 80</title></circle>
+<text x="277.3" y="54.4" text-anchor="end" class="ea-l">Barcelona</text>
+<text x="204.1" y="110.1" text-anchor="end" class="ea-l">Brighton</text>
+<text x="278.2" y="104.7" text-anchor="start" class="ea-l">Arsenal</text>
+<text x="183" y="342" text-anchor="middle" class="ea-t">EA FC 27</text>
+<text transform="translate(14,172) rotate(-90)" text-anchor="middle" class="ea-t">Betting market →</text>
+</svg>
+<svg viewBox="0 0 350 350" role="img" aria-label="Defence: EA FC 27 rating against the betting market for 132 clubs, correlation 0.92.">
+<text x="28" y="16" class="ea-h">Defence</text><text x="338" y="16" text-anchor="end" class="ea-t">r = 0.92</text>
+<line x1="28" y1="44" x2="28" y2="300" class="ea-g"/><text x="28" y="320" text-anchor="middle" class="ea-t">60</text>
+<line x1="125" y1="44" x2="125" y2="300" class="ea-g"/><text x="125" y="320" text-anchor="middle" class="ea-t">70</text>
+<line x1="222" y1="44" x2="222" y2="300" class="ea-g"/><text x="222" y="320" text-anchor="middle" class="ea-t">80</text>
+<line x1="319" y1="44" x2="319" y2="300" class="ea-g"/><text x="319" y="320" text-anchor="middle" class="ea-t">90</text>
+<line x1="61.9" y1="264.4" x2="301.7" y2="81.6" class="ea-f"/>
+<circle cx="105.5" cy="210.4" r="3.5" class="ea-d"><title>Gil Vicente: EA 68</title></circle>
+<circle cx="107.9" cy="243.3" r="3.5" class="ea-d"><title>For Sittard: EA 68</title></circle>
+<circle cx="117.6" cy="244.7" r="3.5" class="ea-d"><title>Estoril: EA 69</title></circle>
+<circle cx="146.7" cy="206.7" r="3.5" class="ea-d"><title>Le Mans: EA 72</title></circle>
+<circle cx="180.6" cy="144.1" r="3.5" class="ea-d"><title>Sevilla: EA 76</title></circle>
+<circle cx="207.2" cy="125.8" r="3.5" class="ea-d"><title>Bournemouth: EA 78</title></circle>
+<circle cx="149.1" cy="193.1" r="3.5" class="ea-d"><title>Venezia: EA 72</title></circle>
+<circle cx="98.2" cy="245.7" r="3.5" class="ea-d"><title>Zwolle: EA 67</title></circle>
+<circle cx="270.2" cy="97.6" r="3.5" class="ea-d"><title>Manchester City: EA 85</title></circle>
+<circle cx="197.5" cy="159.4" r="3.5" class="ea-d"><title>Osasuna: EA 78</title></circle>
+<circle cx="173.3" cy="168.2" r="3.5" class="ea-d"><title>Genoa: EA 75</title></circle>
+<circle cx="178.2" cy="183.8" r="3.5" class="ea-d"><title>Ajax: EA 76</title></circle>
+<circle cx="107.9" cy="222.6" r="3.5" class="ea-d"><title>Utrecht: EA 68</title></circle>
+<circle cx="236.3" cy="135.2" r="3.5" class="ea-d"><title>Manchester Utd: EA 82</title></circle>
+<circle cx="115.2" cy="216.6" r="3.5" class="ea-d"><title>Groningen: EA 69</title></circle>
+<circle cx="195.1" cy="163.9" r="3.5" class="ea-d"><title>Rayo Vallecano: EA 77</title></circle>
+<circle cx="151.5" cy="212.8" r="3.5" class="ea-d"><title>Le Havre: EA 73</title></circle>
+<circle cx="158.8" cy="210.0" r="3.5" class="ea-d"><title>Parma: EA 74</title></circle>
+<circle cx="100.7" cy="235.2" r="3.5" class="ea-d"><title>Maritimo: EA 68</title></circle>
+<circle cx="282.3" cy="70.1" r="4.5" class="ea-d hot"><title>Arsenal: EA 86</title></circle>
+<circle cx="122.5" cy="229.5" r="3.5" class="ea-d"><title>Go Ahead Eagles: EA 70</title></circle>
+<circle cx="178.2" cy="190.4" r="3.5" class="ea-d"><title>Augsburg: EA 76</title></circle>
+<circle cx="163.6" cy="152.3" r="3.5" class="ea-d"><title>Alaves: EA 74</title></circle>
+<circle cx="262.9" cy="126.1" r="3.5" class="ea-d"><title>Inter: EA 84</title></circle>
+<circle cx="204.8" cy="164.0" r="3.5" class="ea-d"><title>Lyon: EA 78</title></circle>
+<circle cx="178.2" cy="193.3" r="3.5" class="ea-d"><title>Union Berlin: EA 76</title></circle>
+<circle cx="153.9" cy="183.5" r="3.5" class="ea-d"><title>FC Koln: EA 73</title></circle>
+<circle cx="175.7" cy="171.4" r="3.5" class="ea-d"><title>Espanyol: EA 75</title></circle>
+<circle cx="170.9" cy="171.9" r="3.5" class="ea-d"><title>Ipswich: EA 75</title></circle>
+<circle cx="221.8" cy="138.5" r="3.5" class="ea-d"><title>Sunderland: EA 80</title></circle>
+<circle cx="156.4" cy="211.3" r="3.5" class="ea-d"><title>Auxerre: EA 73</title></circle>
+<circle cx="163.6" cy="174.7" r="3.5" class="ea-d"><title>Coventry: EA 74</title></circle>
+<circle cx="161.2" cy="188.8" r="3.5" class="ea-d"><title>Elche: EA 74</title></circle>
+<circle cx="166.0" cy="169.1" r="3.5" class="ea-d"><title>La Coruna: EA 74</title></circle>
+<circle cx="209.6" cy="167.4" r="3.5" class="ea-d"><title>Stuttgart: EA 79</title></circle>
+<circle cx="233.9" cy="131.9" r="3.5" class="ea-d"><title>Athletic Bilbao: EA 81</title></circle>
+<circle cx="129.7" cy="209.3" r="3.5" class="ea-d"><title>Famalicao: EA 70</title></circle>
+<circle cx="146.7" cy="175.1" r="3.5" class="ea-d"><title>Twente: EA 72</title></circle>
+<circle cx="200.0" cy="175.1" r="3.5" class="ea-d"><title>Marseille: EA 78</title></circle>
+<circle cx="124.9" cy="198.2" r="3.5" class="ea-d"><title>Paderborn: EA 70</title></circle>
+<circle cx="175.7" cy="157.2" r="3.5" class="ea-d"><title>Bologna: EA 75</title></circle>
+<circle cx="275.0" cy="106.8" r="3.5" class="ea-d"><title>Bayern Munich: EA 86</title></circle>
+<circle cx="187.8" cy="189.4" r="3.5" class="ea-d"><title>Strasbourg: EA 76</title></circle>
+<circle cx="207.2" cy="153.6" r="3.5" class="ea-d"><title>Real Betis: EA 78</title></circle>
+<circle cx="192.7" cy="137.3" r="3.5" class="ea-d"><title>Benfica: EA 77</title></circle>
+<circle cx="209.6" cy="132.3" r="3.5" class="ea-d"><title>Brentford: EA 79</title></circle>
+<circle cx="183.0" cy="154.5" r="3.5" class="ea-d"><title>Getafe: EA 76</title></circle>
+<circle cx="161.2" cy="177.3" r="3.5" class="ea-d"><title>Hull: EA 74</title></circle>
+<circle cx="265.3" cy="99.4" r="3.5" class="ea-d"><title>Real Madrid: EA 84</title></circle>
+<circle cx="98.2" cy="244.3" r="3.5" class="ea-d"><title>Telstar: EA 67</title></circle>
+<circle cx="107.9" cy="219.2" r="3.5" class="ea-d"><title>Heerenveen: EA 68</title></circle>
+<circle cx="139.4" cy="203.3" r="3.5" class="ea-d"><title>Lecce: EA 72</title></circle>
+<circle cx="112.8" cy="229.2" r="3.5" class="ea-d"><title>Alverca: EA 69</title></circle>
+<circle cx="195.1" cy="134.3" r="3.5" class="ea-d"><title>Como: EA 77</title></circle>
+<circle cx="207.2" cy="164.8" r="3.5" class="ea-d"><title>Lazio: EA 78</title></circle>
+<circle cx="202.4" cy="137.7" r="3.5" class="ea-d"><title>Everton: EA 78</title></circle>
+<circle cx="183.0" cy="162.2" r="3.5" class="ea-d"><title>Mainz: EA 76</title></circle>
+<circle cx="250.8" cy="114.8" r="3.5" class="ea-d"><title>Atletico Madrid: EA 83</title></circle>
+<circle cx="103.1" cy="246.7" r="3.5" class="ea-d"><title>Casa Pia: EA 68</title></circle>
+<circle cx="132.1" cy="210.7" r="3.5" class="ea-d"><title>Frosinone: EA 71</title></circle>
+<circle cx="153.9" cy="185.5" r="3.5" class="ea-d"><title>AZ Alkmaar: EA 73</title></circle>
+<circle cx="98.2" cy="248.1" r="3.5" class="ea-d"><title>Cambuur: EA 67</title></circle>
+<circle cx="229.0" cy="128.8" r="3.5" class="ea-d"><title>Nottingham Forest: EA 81</title></circle>
+<circle cx="156.4" cy="175.3" r="3.5" class="ea-d"><title>Lorient: EA 73</title></circle>
+<circle cx="153.9" cy="218.7" r="3.5" class="ea-d"><title>Nijmegen: EA 73</title></circle>
+<circle cx="170.9" cy="184.9" r="3.5" class="ea-d"><title>Udinese: EA 75</title></circle>
+<circle cx="175.7" cy="172.1" r="3.5" class="ea-d"><title>Sp Braga: EA 75</title></circle>
+<circle cx="117.6" cy="209.1" r="3.5" class="ea-d"><title>Santa Clara: EA 69</title></circle>
+<circle cx="168.5" cy="161.2" r="3.5" class="ea-d"><title>Paris FC: EA 74</title></circle>
+<circle cx="197.5" cy="146.0" r="3.5" class="ea-d"><title>Celta Vigo: EA 78</title></circle>
+<circle cx="183.0" cy="175.7" r="3.5" class="ea-d"><title>Werder Bremen: EA 76</title></circle>
+<circle cx="238.7" cy="127.5" r="3.5" class="ea-d"><title>Tottenham: EA 82</title></circle>
+<circle cx="124.9" cy="239.4" r="3.5" class="ea-d"><title>Estrela: EA 70</title></circle>
+<circle cx="255.7" cy="135.0" r="3.5" class="ea-d"><title>Dortmund: EA 84</title></circle>
+<circle cx="100.7" cy="230.4" r="3.5" class="ea-d"><title>Excelsior: EA 68</title></circle>
+<circle cx="161.2" cy="180.8" r="3.5" class="ea-d"><title>Schalke 04: EA 74</title></circle>
+<circle cx="202.4" cy="159.0" r="3.5" class="ea-d"><title>Sp Lisbon: EA 78</title></circle>
+<circle cx="197.5" cy="119.7" r="3.5" class="ea-d"><title>Leeds: EA 78</title></circle>
+<circle cx="170.9" cy="216.6" r="3.5" class="ea-d"><title>Angers: EA 75</title></circle>
+<circle cx="246.0" cy="112.5" r="3.5" class="ea-d"><title>Liverpool: EA 82</title></circle>
+<circle cx="216.9" cy="126.4" r="3.5" class="ea-d"><title>Porto: EA 80</title></circle>
+<circle cx="190.3" cy="177.8" r="3.5" class="ea-d"><title>Rennes: EA 77</title></circle>
+<circle cx="178.2" cy="191.0" r="3.5" class="ea-d"><title>M&#x27;gladbach: EA 76</title></circle>
+<circle cx="192.7" cy="169.9" r="3.5" class="ea-d"><title>Fiorentina: EA 77</title></circle>
+<circle cx="236.3" cy="156.6" r="3.5" class="ea-d"><title>RB Leipzig: EA 82</title></circle>
+<circle cx="233.9" cy="129.2" r="3.5" class="ea-d"><title>Chelsea: EA 81</title></circle>
+<circle cx="209.6" cy="141.6" r="3.5" class="ea-d"><title>Fulham: EA 79</title></circle>
+<circle cx="139.4" cy="204.7" r="3.5" class="ea-d"><title>Troyes: EA 72</title></circle>
+<circle cx="175.7" cy="183.0" r="3.5" class="ea-d"><title>Torino: EA 75</title></circle>
+<circle cx="197.5" cy="172.8" r="3.5" class="ea-d"><title>Hoffenheim: EA 78</title></circle>
+<circle cx="76.4" cy="243.5" r="3.5" class="ea-d"><title>Den Haag: EA 65</title></circle>
+<circle cx="134.6" cy="193.0" r="3.5" class="ea-d"><title>Elversberg: EA 71</title></circle>
+<circle cx="88.5" cy="263.9" r="3.5" class="ea-d"><title>Willem II: EA 66</title></circle>
+<circle cx="166.0" cy="188.3" r="3.5" class="ea-d"><title>Cagliari: EA 74</title></circle>
+<circle cx="267.8" cy="106.1" r="3.5" class="ea-d"><title>Barcelona: EA 85</title></circle>
+<circle cx="224.2" cy="158.4" r="3.5" class="ea-d"><title>Crystal Palace: EA 80</title></circle>
+<circle cx="216.9" cy="117.0" r="4.5" class="ea-d hot"><title>Brighton: EA 80</title></circle>
+<circle cx="161.2" cy="197.4" r="3.5" class="ea-d"><title>Sassuolo: EA 74</title></circle>
+<circle cx="224.2" cy="135.5" r="3.5" class="ea-d"><title>AC Milan: EA 80</title></circle>
+<circle cx="301.7" cy="117.5" r="4.5" class="ea-d hot"><title>Paris SG: EA 88</title></circle>
+<circle cx="178.2" cy="180.7" r="3.5" class="ea-d"><title>Ein Frankfurt: EA 76</title></circle>
+<circle cx="192.7" cy="151.3" r="3.5" class="ea-d"><title>Lille: EA 77</title></circle>
+<circle cx="219.3" cy="145.8" r="3.5" class="ea-d"><title>Leverkusen: EA 80</title></circle>
+<circle cx="185.4" cy="173.7" r="3.5" class="ea-d"><title>Feyenoord: EA 76</title></circle>
+<circle cx="236.3" cy="121.2" r="3.5" class="ea-d"><title>Juventus: EA 82</title></circle>
+<circle cx="61.9" cy="231.3" r="3.5" class="ea-d"><title>Academico Viseu: EA 64</title></circle>
+<circle cx="132.1" cy="240.5" r="3.5" class="ea-d"><title>Moreirense: EA 71</title></circle>
+<circle cx="180.6" cy="184.8" r="3.5" class="ea-d"><title>Levante: EA 76</title></circle>
+<circle cx="212.1" cy="156.5" r="3.5" class="ea-d"><title>Villarreal: EA 79</title></circle>
+<circle cx="170.9" cy="188.1" r="3.5" class="ea-d"><title>Hamburg: EA 75</title></circle>
+<circle cx="115.2" cy="239.2" r="3.5" class="ea-d"><title>Sparta Rotterdam: EA 69</title></circle>
+<circle cx="146.7" cy="201.4" r="3.5" class="ea-d"><title>Monza: EA 72</title></circle>
+<circle cx="127.3" cy="202.5" r="3.5" class="ea-d"><title>Santander: EA 70</title></circle>
+<circle cx="195.1" cy="156.3" r="3.5" class="ea-d"><title>Monaco: EA 77</title></circle>
+<circle cx="219.3" cy="139.4" r="3.5" class="ea-d"><title>Aston Villa: EA 80</title></circle>
+<circle cx="175.7" cy="185.4" r="3.5" class="ea-d"><title>Brest: EA 75</title></circle>
+<circle cx="134.6" cy="226.3" r="3.5" class="ea-d"><title>Arouca: EA 71</title></circle>
+<circle cx="112.8" cy="213.2" r="3.5" class="ea-d"><title>Guimaraes: EA 69</title></circle>
+<circle cx="209.6" cy="178.8" r="3.5" class="ea-d"><title>Atalanta: EA 79</title></circle>
+<circle cx="197.5" cy="163.6" r="3.5" class="ea-d"><title>Real Sociedad: EA 78</title></circle>
+<circle cx="112.8" cy="249.7" r="3.5" class="ea-d"><title>Nacional: EA 69</title></circle>
+<circle cx="241.1" cy="134.0" r="3.5" class="ea-d"><title>Roma: EA 82</title></circle>
+<circle cx="124.9" cy="254.0" r="3.5" class="ea-d"><title>Rio Ave: EA 70</title></circle>
+<circle cx="236.3" cy="145.1" r="3.5" class="ea-d"><title>Newcastle: EA 82</title></circle>
+<circle cx="216.9" cy="176.8" r="3.5" class="ea-d"><title>PSV Eindhoven: EA 80</title></circle>
+<circle cx="204.8" cy="170.4" r="3.5" class="ea-d"><title>Lens: EA 78</title></circle>
+<circle cx="180.6" cy="182.1" r="3.5" class="ea-d"><title>Nice: EA 76</title></circle>
+<circle cx="204.8" cy="152.2" r="3.5" class="ea-d"><title>Freiburg: EA 78</title></circle>
+<circle cx="187.8" cy="161.7" r="3.5" class="ea-d"><title>Valencia: EA 76</title></circle>
+<circle cx="151.5" cy="180.7" r="3.5" class="ea-d"><title>Toulouse: EA 73</title></circle>
+<circle cx="149.1" cy="193.2" r="3.5" class="ea-d"><title>Malaga: EA 72</title></circle>
+<circle cx="236.3" cy="142.2" r="3.5" class="ea-d"><title>Napoli: EA 82</title></circle>
+<text x="274.3" y="74.1" text-anchor="end" class="ea-l">Arsenal</text>
+<text x="299.7" y="137.5" text-anchor="middle" class="ea-l">Paris SG</text>
+<text x="208.9" y="113.0" text-anchor="end" class="ea-l">Brighton</text>
+<text x="183" y="342" text-anchor="middle" class="ea-t">EA FC 27</text>
+<text transform="translate(14,172) rotate(-90)" text-anchor="middle" class="ea-t">Betting market →</text>
+</svg>
+</div>
+<figcaption>132 clubs, seven leagues. 10 December 2026.</figcaption>
+</figure>
+<h2 id="do-they-predict-results">Do they predict results?</h2>
+<p>We checked 674 league games since 11 September. EA picks the winner almost as often as the
+market. The market is slightly better on goals.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right">EA FC 27</th>
+<th style="text-align: right">Market</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Higher-rated team won*</td>
+<td style="text-align: right"><strong>66%</strong></td>
+<td style="text-align: right"><strong>67%</strong></td>
+</tr>
+<tr>
+<td>Attack vs goals scored†</td>
+<td style="text-align: right">0.59</td>
+<td style="text-align: right">0.66</td>
+</tr>
+<tr>
+<td>Defence vs goals conceded†</td>
+<td style="text-align: right">0.46</td>
+<td style="text-align: right">0.52</td>
+</tr>
+</tbody>
+</table>
+<p><small>* 515 games, draws excluded. † Correlation within each league; 1 is perfect.</small></p>
+<h2 id="where-they-disagree">Where they disagree</h2>
+<figure class="chart ea">
+<svg viewBox="0 0 420 424" role="img" class="ea-one" aria-label="Clubs where EA FC 27 and the betting market disagree most, by rank out of 132.">
+<text x="0" y="16" class="ea-h">Rank out of 132 clubs</text>
+<circle cx="196" cy="11" r="6" class="ea-e"/><text x="207" y="16" class="ea-t">EA FC 27</text><circle cx="300" cy="11" r="6" class="ea-m"/><text x="311" y="16" class="ea-t">Betting market</text>
+<text x="0" y="52" class="ea-t">EA underrates</text>
+<text x="0" y="85">Twente</text><line x1="326" y1="80" x2="240" y2="80" class="ea-c"/><circle cx="326" cy="80" r="6" class="ea-e"/><circle cx="240" cy="80" r="6" class="ea-m"/><text x="228" y="85" text-anchor="end" class="ea-v">55</text><text x="338" y="85" class="ea-v">94</text>
+<text x="0" y="115">Como</text><line x1="237" y1="110" x2="158" y2="110" class="ea-c"/><circle cx="237" cy="110" r="6" class="ea-e"/><circle cx="158" cy="110" r="6" class="ea-m"/><text x="146" y="115" text-anchor="end" class="ea-v">18</text><text x="249" y="115" class="ea-v">54</text>
+<text x="0" y="145">Frosinone</text><line x1="350" y1="140" x2="284" y2="140" class="ea-c"/><circle cx="350" cy="140" r="6" class="ea-e"/><circle cx="284" cy="140" r="6" class="ea-m"/><text x="272" y="145" text-anchor="end" class="ea-v">75</text><text x="362" y="145" class="ea-v">105</text>
+<text x="0" y="175">Mainz</text><line x1="277" y1="170" x2="217" y2="170" class="ea-c"/><circle cx="277" cy="170" r="6" class="ea-e"/><circle cx="217" cy="170" r="6" class="ea-m"/><text x="205" y="175" text-anchor="end" class="ea-v">45</text><text x="289" y="175" class="ea-v">72</text>
+<text x="0" y="205">AZ Alkmaar</text><line x1="330" y1="200" x2="279" y2="200" class="ea-c"/><circle cx="330" cy="200" r="6" class="ea-e"/><circle cx="279" cy="200" r="6" class="ea-m"/><text x="267" y="205" text-anchor="end" class="ea-v">73</text><text x="342" y="205" class="ea-v">96</text>
+<text x="0" y="246" class="ea-t">EA overrates</text>
+<text x="0" y="279">Sassuolo</text><line x1="251" y1="274" x2="313" y2="274" class="ea-c"/><circle cx="251" cy="274" r="6" class="ea-e"/><circle cx="313" cy="274" r="6" class="ea-m"/><text x="239" y="279" text-anchor="end" class="ea-v">60</text><text x="325" y="279" class="ea-v">88</text>
+<text x="0" y="309">Torino</text><line x1="248" y1="304" x2="310" y2="304" class="ea-c"/><circle cx="248" cy="304" r="6" class="ea-e"/><circle cx="310" cy="304" r="6" class="ea-m"/><text x="236" y="309" text-anchor="end" class="ea-v">59</text><text x="322" y="309" class="ea-v">87</text>
+<text x="0" y="339">Crystal Palace</text><line x1="158" y1="334" x2="209" y2="334" class="ea-c"/><circle cx="158" cy="334" r="6" class="ea-e"/><circle cx="209" cy="334" r="6" class="ea-m"/><text x="146" y="339" text-anchor="end" class="ea-v">18</text><text x="221" y="339" class="ea-v">41</text>
+<text x="0" y="369">Angers</text><line x1="315" y1="364" x2="364" y2="364" class="ea-c"/><circle cx="315" cy="364" r="6" class="ea-e"/><circle cx="364" cy="364" r="6" class="ea-m"/><text x="303" y="369" text-anchor="end" class="ea-v">89</text><text x="376" y="369" class="ea-v">111</text>
+<text x="0" y="399">M&#x27;gladbach</text><line x1="244" y1="394" x2="290" y2="394" class="ea-c"/><circle cx="244" cy="394" r="6" class="ea-e"/><circle cx="290" cy="394" r="6" class="ea-m"/><text x="232" y="399" text-anchor="end" class="ea-v">57</text><text x="302" y="399" class="ea-v">78</text>
+</svg>
+</figure>
+<p><small>EA publishes player ratings, so we rebuilt each club's: attack is its best three
+forwards and wingers, defence its best four defenders. The same method on FC 26 matches EA's
+own club ratings at 0.93 (attack) and 0.97 (defence). In the results test, market ratings are from
+10 September; EA's were read on 10 December.</small></p>
+<section class="subscribe fold" id="subscribe"><h2>The market knows first.</h2><p>A weekly email: who’s climbing, who’s quietly falling.</p><form action="https://buttondown.com/api/emails/embed-subscribe/bayesfc" method="post" class="embeddable-buttondown-form"><input type="hidden" name="utm_source" value="blog"><input type="hidden" name="utm_medium" value="fold"><input type="hidden" name="utm_campaign" value="how-accurate-are-ea-fc-club-ratings"><input type="email" name="email" aria-label="Email address" placeholder="you@example.com" required><button type="submit">Subscribe</button></form><p class="fine"><a href="https://buttondown.com/refer/bayesfc" target="_blank" rel="noopener">Powered by Buttondown.</a></p></section><p class="post-back"><a href="/blog/index.html">&larr; All writing</a></p></article><footer class="site"><div>Market-based football power rankings · rebuilt daily.<br><span class="cite">Cite as &ldquo;Ratings: Bayes FC (bayesfc.com)&rdquo; · &copy; Bayes FC, all rights reserved.</span></div><div class="made"><a href="mailto:belkacem@bayesfc.com">Contact</a> · made with <span class="heart">&#9829;</span> by<a href="https://belkacem.xyz">Belkacem</a></div></footer></div><script type="module" src="/_astro/Site.astro_astro_type_script_index_0_lang.CCJI8U75.js"></script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;762e95ac6c554a9aa575ff1d8cc88013&quot;}"></script></body></html>
