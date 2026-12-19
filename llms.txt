@@ -60,6 +60,7 @@ Bayes FC publishes market-based football power rankings for 7 European leagues: 
 
 ## Writing
 
+- [We read the betting market so you don't have to bet on it](https://bayesfc.com/blog/we-read-the-market-so-you-dont-have-to-bet.html): Every rating on this site comes from betting prices. Here is why they are so good, why that is bad news for anyone betting, and why we never show a price or a tip.
 - [Frosinone are a Bundesliga side playing in Serie A](https://bayesfc.com/blog/frosinone-bundesliga-side-in-serie-a.html): Frosinone's games have more shots than any club's in Europe's top seven leagues, and the market now prices them like German football.
 - [How accurate are EA FC 27's club ratings?](https://bayesfc.com/blog/how-accurate-are-ea-fc-club-ratings.html): We compared EA FC 27's attack and defence ratings with the betting market for 132 clubs. EA picks winners almost as often.
 - [What is a manager change worth?](https://bayesfc.com/blog/what-is-a-manager-change-worth.html): We looked at 20 clubs that changed manager this autumn. Results improved. The betting market marked them down anyway.

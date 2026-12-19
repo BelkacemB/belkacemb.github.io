@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script>
+  // First paint: the stored theme and the js class before any stylesheet; scripts/theme.ts takes over.
+  try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+  document.documentElement.classList.add("js");
+</script><link rel="icon" href="/favicon-32.png" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><title>We read the betting market so you don&#39;t have to bet on it — Bayes FC</title><meta name="description" content="Every rating on this site comes from betting prices. Here is why they are so good, why that is bad news for anyone betting, and why we never show a price or a tip."><meta name="robots" content="index,follow"><link rel="canonical" href="https://bayesfc.com/blog/we-read-the-market-so-you-dont-have-to-bet.html"><meta property="og:type" content="article"><meta property="og:site_name" content="Bayes FC"><meta property="og:title" content="We read the betting market so you don't have to bet on it — Bayes FC"><meta property="og:description" content="Every rating on this site comes from betting prices. Here is why they are so good, why that is bad news for anyone betting, and why we never show a price or a tip."><meta property="og:url" content="https://bayesfc.com/blog/we-read-the-market-so-you-dont-have-to-bet.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="We read the betting market so you don't have to bet on it — Bayes FC"><meta name="twitter:description" content="Every rating on this site comes from betting prices. Here is why they are so good, why that is bad news for anyone betting, and why we never show a price or a tip."><style>:root{--lg-EPL:light-dark(#2a78d6, #3987e5);--lg-LALIGA:light-dark(#008300, #008300);--lg-SERIEA:light-dark(#e87ba4, #d55181);--lg-BUNDESLIGA:light-dark(#eda100, #c98500);--lg-LIGUE1:light-dark(#1baf7a, #199e70);--lg-LIGAPT:light-dark(#eb6834, #d95926);--lg-EREDIVISIE:light-dark(#4a3aa7, #9085e9)}.chip[data-lg="EPL"] i{background:var(--lg-EPL)}.chip[data-lg="LALIGA"] i{background:var(--lg-LALIGA)}.chip[data-lg="SERIEA"] i{background:var(--lg-SERIEA)}.chip[data-lg="BUNDESLIGA"] i{background:var(--lg-BUNDESLIGA)}.chip[data-lg="LIGUE1"] i{background:var(--lg-LIGUE1)}.chip[data-lg="LIGAPT"] i{background:var(--lg-LIGAPT)}.chip[data-lg="EREDIVISIE"] i{background:var(--lg-EREDIVISIE)}html.js table.ladder.collapsed tbody tr:nth-child(n+21){display:none;}.expander{display:none;}html.js .expander{display:block;width:max-content;margin:14px auto 0;font:inherit;font-size:13px;font-weight:600;cursor:pointer;color:var(--accent);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 16px;}html.js .expander:hover{border-color:var(--accent);}</style><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bayesfc.com/#org","name":"Bayes FC","url":"https://bayesfc.com/","description":"Bayes FC — football power rankings from the betting market.","founder":{"@id":"https://bayesfc.com/#person"}},{"@type":"WebSite","@id":"https://bayesfc.com/#website","url":"https://bayesfc.com/","name":"Bayes FC","publisher":{"@id":"https://bayesfc.com/#org"}},{"@type":"Person","@id":"https://bayesfc.com/#person","name":"Belkacem","url":"https://belkacem.xyz","sameAs":["https://belkacem.xyz"]},{"@type":"BlogPosting","@id":"https://bayesfc.com/blog/we-read-the-market-so-you-dont-have-to-bet.html#post","headline":"We read the betting market so you don't have to bet on it","description":"Every rating on this site comes from betting prices. Here is why they are so good, why that is bad news for anyone betting, and why we never show a price or a tip.","datePublished":"2026-12-19","dateModified":"2026-12-19","url":"https://bayesfc.com/blog/we-read-the-market-so-you-dont-have-to-bet.html","mainEntityOfPage":"https://bayesfc.com/blog/we-read-the-market-so-you-dont-have-to-bet.html","author":{"@id":"https://bayesfc.com/#person"},"publisher":{"@id":"https://bayesfc.com/#org"},"creditText":"Ratings: Bayes FC (bayesfc.com)"}]}</script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.IVsS7L8F.js"></script><link rel="stylesheet" href="/_astro/Site.-8p9DINo.css"><style>.post-title{letter-spacing:-.02em;margin:26px 0 4px;font-size:26px;font-weight:680;line-height:1.2}.post-date{color:var(--muted);margin:0 0 10px;font-size:13px}
+</style><script type="module" src="/_astro/page.i_nEKmmX.js"></script></head><body><header class="site"><div class="wrap"><div class="brand"><h1><a href="/index.html"><svg class="mark" viewBox="316 240 400 450" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M485.7 688.7C512.4 683.3 533.8 672.2 551.5 654.5C577.8 628.4 590.4 592.3 587.0 552.7C585.1 529.8 579.3 512.6 567.6 495.1C553.5 474.0 532.5 457.7 507.0 448.0C494.1 443.1 492.3 439.4 500.3 435.0C525.3 421.3 542.9 404.1 553.1 383.5C560.3 369.0 562.3 360.5 562.3 344.0C562.4 317.6 556.1 300.3 539.1 280.2C528.1 267.2 508.4 254.9 490.0 249.6C474.8 245.2 470.8 245.0 396.2 245.0C326.3 245.0 325.0 245.0 323.0 247.0C321.9 248.1 321.0 250.0 321.0 251.2C321.0 256.1 324.0 257.8 336.7 260.1C356.2 263.6 360.9 266.3 362.9 275.0C364.5 281.9 364.2 657.2 362.6 662.5C360.6 669.2 353.9 672.4 335.6 675.5C326.4 677.1 321.8 679.3 321.2 682.4C320.5 685.7 322.0 688.8 324.7 689.9C326.6 690.6 352.5 690.8 402.5 690.6C467.6 690.4 478.6 690.1 485.7 688.7ZM442.5 675.0C425.4 672.9 416.3 666.2 410.8 651.5L408.5 645.5L408.2 561.1C407.9 465.4 407.6 469.3 415.4 461.6C417.9 459.0 422.1 456.3 425.6 454.9C431.0 452.7 432.9 452.5 448.5 452.5C467.1 452.5 474.1 453.9 487.5 459.9C515.1 472.5 534.1 501.1 539.6 538.4C541.9 553.8 541.1 583.3 538.0 597.5C535.1 610.8 529.2 625.8 522.8 635.5C516.3 645.7 503.4 658.3 494.1 663.8C485.2 669.0 471.8 673.7 463.0 674.5C449.9 675.7 448.4 675.7 442.5 675.0ZM428.5 435.1C419.6 432.8 414.2 427.9 410.4 419.0C408.6 414.8 408.5 410.7 408.2 347.0C407.9 271.5 407.7 274.3 414.9 267.7C421.1 262.1 427.4 260.5 442.5 260.6C457.2 260.6 464.3 262.1 475.5 267.5C495.7 277.3 510.3 298.1 516.1 325.5C516.9 328.8 517.4 338.2 517.4 346.5C517.4 361.8 516.5 368.4 512.8 380.0C504.7 405.2 486.2 424.8 463.1 432.7C457.0 434.8 453.2 435.3 443.5 435.6C436.9 435.8 430.1 435.6 428.5 435.1Z"></path><circle fill="var(--accent)" cx="664.5" cy="644.5" r="45.5"></circle></svg>Bayes<span>&#8202;FC</span></a></h1><span class="tag">football power rankings from the betting market</span></div><div class="stamp"><span class="dot"></span>ratings as of <time datetime="2026-12-19">2026-12-19</time> · last rebuilt <time datetime="2026-12-19T05:45:02.180549+00:00">2026-12-19 05:45 UTC</time></div></div></header><nav class="bar"><div class="wrap"><div class="links"><a href="/index.html">Global</a><a href="/leagues.html">Leagues</a><a href="/club/index.html">Clubs</a><a href="/blog/index.html" class="active">Blog</a><a href="/methodology.html">Methodology</a></div><div class="tools"><a href="#subscribe" class="sbtn" aria-label="Newsletter"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"></rect><path d="M2 4.5 8 9l6-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg><span class="sbl">Newsletter</span></a><a href="/club/index.html" class="sbtn" data-search-open aria-label="Search clubs"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.8" fill="none" stroke="currentColor" stroke-width="1.7"></circle><path d="M10.4 10.4 14.5 14.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg><span class="sbl">Search clubs</span><kbd>/</kbd></a><dialog class="search" aria-label="Search clubs"><form method="dialog" class="sform"><input type="search" name="q" placeholder="Club name…" autocomplete="off" spellcheck="false" aria-label="Club name" aria-controls="search-results" aria-autocomplete="list"><ul id="search-results" role="listbox"></ul><p class="shint"><kbd>↑</kbd><kbd>↓</kbd> to move · <kbd>↵</kbd> to open · <kbd>esc</kbd> to close</p></form></dialog><button type="button" class="theme" aria-label="Theme" title="Theme"><svg class="t-system" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"></path></svg><svg class="t-light" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="currentColor"></circle><g stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.05 3.05l1.4 1.4M11.55 11.55l1.4 1.4M3.05 12.95l1.4-1.4M11.55 4.45l1.4-1.4"></path></g></svg><svg class="t-dark" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z" fill="currentColor"></path></svg></button></div></div></nav><div class="wrap"><article class="prose"><h1 class="post-title">We read the betting market so you don&#39;t have to bet on it</h1><p class="post-date"><time datetime="2026-12-19">December 19, 2026</time></p><p>In the US, states that legalised online sports betting saw something odd.
+Households put more money into betting, and less into their savings. Three years
+in, they were depositing about $55 more a quarter with bookmakers and investing
+about $60 less (<a href="https://www.nber.org/papers/w33108">Baker et al., NBER</a>).</p>
+<p>That matters to us, because every rating on this site starts from betting prices.
+So here is what we take from the market, and what we don't.</p>
+<h2 id="the-market-is-a-very-good-forecaster">The market is a very good forecaster</h2>
+<p>Before kick-off, thousands of people and some very sharp firms put money on each
+match. Anyone who gets it wrong loses money. So the closing price is the best
+public guess at how good each team is right now. We
+<a href="how-we-turn-betting-odds-into-team-strength.html">turn it into team strength</a>.</p>
+<p>Is it really that good? We checked 22,801 matches across seven leagues over ten
+seasons. When the market gave an outcome a 25% chance, it happened 25% of the
+time. When it said 75%, it happened 77% of the time.</p>
+<figure class="chart bm">
+<svg viewBox="0 0 420 372" role="img" aria-label="Market probability against how often it happened, 68,403 outcomes. Every band sits on the diagonal: outcomes the market gave about 25% happened 25% of the time, about 75% happened 77% of the time.">
+<style>
+.bm{max-width:520px;}
+.bm svg text{font-family:"Inter",system-ui,-apple-system,sans-serif;fill:var(--ink);font-size:14px;}
+.bm svg .bm-h{font-size:15px;font-weight:600;}
+.bm svg .bm-t{fill:var(--muted);font-size:13px;}
+.bm svg .bm-v{font-weight:600;font-variant-numeric:tabular-nums;}
+.bm-g{stroke:var(--line);} .bm-k{stroke:var(--muted);stroke-dasharray:4 4;}
+.bm-d{fill:var(--accent);stroke:var(--surface);stroke-width:2;}
+.bm-n{fill:var(--neg);}
+</style>
+<text x="0" y="14" class="bm-h">The market is honest</text>
+<text x="0" y="33" class="bm-t">Market's probability vs how often it happened</text>
+<line x1="66" y1="330.0" x2="400" y2="330.0" class="bm-g"/><text x="58" y="334.0" text-anchor="end" class="bm-t">0%</text>
+<text x="66.0" y="350" text-anchor="middle" class="bm-t">0%</text>
+<line x1="66" y1="252.2" x2="400" y2="252.2" class="bm-g"/><text x="58" y="256.2" text-anchor="end" class="bm-t">25%</text>
+<text x="158.8" y="350" text-anchor="middle" class="bm-t">25%</text>
+<line x1="66" y1="174.4" x2="400" y2="174.4" class="bm-g"/><text x="58" y="178.4" text-anchor="end" class="bm-t">50%</text>
+<text x="251.6" y="350" text-anchor="middle" class="bm-t">50%</text>
+<line x1="66" y1="96.7" x2="400" y2="96.7" class="bm-g"/><text x="58" y="100.7" text-anchor="end" class="bm-t">75%</text>
+<text x="344.3" y="350" text-anchor="middle" class="bm-t">75%</text>
+<line x1="66.0" y1="330.0" x2="400.0" y2="50.0" class="bm-k"/>
+<text x="265.6" y="196.4" class="bm-t">Perfectly right</text>
+<circle cx="92.4" cy="311.2" r="5.5" class="bm-d"><title>Market said 7%, happened 6% (3,299 outcomes)</title></circle>
+<circle cx="123.8" cy="284.8" r="5.5" class="bm-d"><title>Market said 16%, happened 15% (10,775 outcomes)</title></circle>
+<circle cx="161.5" cy="251.4" r="5.5" class="bm-d"><title>Market said 26%, happened 25% (23,521 outcomes)</title></circle>
+<circle cx="191.8" cy="224.9" r="5.5" class="bm-d"><title>Market said 34%, happened 34% (11,960 outcomes)</title></circle>
+<circle cx="231.7" cy="187.9" r="5.5" class="bm-d"><title>Market said 45%, happened 46% (7,016 outcomes)</title></circle>
+<circle cx="269.4" cy="156.1" r="5.5" class="bm-d"><title>Market said 55%, happened 56% (4,904 outcomes)</title></circle>
+<circle cx="306.3" cy="122.4" r="5.5" class="bm-d"><title>Market said 65%, happened 67% (3,332 outcomes)</title></circle>
+<circle cx="342.7" cy="91.2" r="5.5" class="bm-d"><title>Market said 75%, happened 77% (2,367 outcomes)</title></circle>
+<circle cx="379.2" cy="59.9" r="5.5" class="bm-d"><title>Market said 84%, happened 87% (1,229 outcomes)</title></circle>
+<text x="233.0" y="370" text-anchor="middle" class="bm-t">What the market said</text>
+<text x="12" y="190.0" text-anchor="middle" class="bm-t" transform="rotate(-90 12 190.0)">What happened</text>
+</svg>
+</figure>
+<h2 id="which-is-why-betting-on-it-doesnt-pay">Which is why betting on it doesn't pay</h2>
+<p>If the price is right, there is nothing left to win. Worse, the bookmaker adds a
+margin to every price: about 5.6% at Bet365 in these leagues. That is the house's
+cut, taken before a ball is kicked.</p>
+<p>The cut is biggest on long shots, the exciting bets with big payouts.</p>
+<figure class="chart bm">
+<svg viewBox="0 0 420 172" role="img" aria-label="Average money back from a 10 euro bet at closing prices: favourites 9.83, in-between 9.42, long shots 8.28.">
+<text x="0" y="14" class="bm-h">What €10 gets you back, on average</text>
+<text x="0" y="33" class="bm-t">By how likely the bet was to win</text>
+<g><title>Favourites (more than 50%): €9.83 back, €0.17 lost</title><text x="0" y="66">Favourites</text><text x="0" y="82" class="bm-t">more than 50%</text>
+<rect x="130" y="54" width="226.0" height="18" rx="3" class="bm-g" style="fill:var(--line)"/><rect x="356.0" y="54" width="4.0" height="18" rx="0" class="bm-n"/>
+<text x="368" y="68" class="bm-v">€9.83</text></g>
+<g><title>In between (20% to 50%): €9.42 back, €0.58 lost</title><text x="0" y="104">In between</text><text x="0" y="120" class="bm-t">20% to 50%</text>
+<rect x="130" y="92" width="216.6" height="18" rx="3" class="bm-g" style="fill:var(--line)"/><rect x="346.6" y="92" width="13.4" height="18" rx="0" class="bm-n"/>
+<text x="368" y="106" class="bm-v">€9.42</text></g>
+<g><title>Long shots (less than 20%): €8.28 back, €1.72 lost</title><text x="0" y="142">Long shots</text><text x="0" y="158" class="bm-t">less than 20%</text>
+<rect x="130" y="130" width="190.5" height="18" rx="3" class="bm-g" style="fill:var(--line)"/><rect x="320.5" y="130" width="39.5" height="18" rx="0" class="bm-n"/>
+<text x="368" y="144" class="bm-v">€8.28</text></g>
+<line x1="360" y1="46" x2="360" y2="166" class="bm-k"/>
+</svg>
+<figcaption>Red is what the bookmaker keeps. Bet365 closing prices, 2016 to 2026.</figcaption>
+</figure>
+<p>Bet €10 on one result in every Premier League match for a season, 380 bets, and you
+should expect to end about €230 down. Picking well doesn't save you. The people
+who set the price have already done the picking.</p>
+<h2 id="what-we-do-instead">What we do instead</h2>
+<p>We use the market the way an economist uses interest rates: as information, not
+as a trade. The price tells us who is strong, how open a title race is, and what
+a result really cost. That is everything on this site, from the
+<a href="../index.html">global ladder</a> to the <a href="../leagues.html">league tables</a>.</p>
+<p>So this site never shows a price, never gives a tip, and never carries a
+betting link. That won't change.</p>
+<p><small>Calibration uses Pinnacle closing prices with the margin removed, in bands
+of 10 points; the top band is 80% and up. Returns use Bet365 closing prices on all
+three results of every match (68,403 bets), 2016-17 to 2025-26, from
+football-data.co.uk. The US figures are read off the study's charts. It is one
+study, from the US, and it is about all sports betting, not football in
+particular.</small></p>
+<section class="subscribe fold" id="subscribe"><h2>The market knows first.</h2><p>A weekly email: who’s climbing, who’s quietly falling.</p><form action="https://buttondown.com/api/emails/embed-subscribe/bayesfc" method="post" class="embeddable-buttondown-form"><input type="hidden" name="utm_source" value="blog"><input type="hidden" name="utm_medium" value="fold"><input type="hidden" name="utm_campaign" value="we-read-the-market-so-you-dont-have-to-bet"><input type="email" name="email" aria-label="Email address" placeholder="you@example.com" required><button type="submit">Subscribe</button></form><p class="fine"><a href="https://buttondown.com/refer/bayesfc" target="_blank" rel="noopener">Powered by Buttondown.</a></p></section><p class="post-back"><a href="/blog/index.html">&larr; All writing</a></p></article><footer class="site"><div>Market-based football power rankings · rebuilt daily.<br><span class="cite">Cite as &ldquo;Ratings: Bayes FC (bayesfc.com)&rdquo; · &copy; Bayes FC, all rights reserved.</span></div><div class="made"><a href="mailto:belkacem@bayesfc.com">Contact</a> · made with <span class="heart">&#9829;</span> by<a href="https://belkacem.xyz">Belkacem</a></div></footer></div><script type="module" src="/_astro/Site.astro_astro_type_script_index_0_lang.CCJI8U75.js"></script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;762e95ac6c554a9aa575ff1d8cc88013&quot;}"></script></body></html>
